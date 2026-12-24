@@ -1,11 +1,18 @@
 #!/bin/bash
-# Builds build/ChristmasHat.app. Set SIGN_ID to choose a signing identity.
+# Builds build/ChristmasHat.app. Optional settings:
+#   SIGN_ID  signing identity      ARCHS  e.g. "arm64 x86_64"
+#   APP      output path           RELEASE=1  hardened runtime and timestamp
 set -euo pipefail
 cd "$(dirname "$0")"
-APP=build/ChristmasHat.app
+APP=${APP:-build/ChristmasHat.app}
 rm -rf "$APP" build/AppIcon.iconset
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-swiftc -O -swift-version 5 -target "$(uname -m)-apple-macos14.0" Sources/*.swift -o "$APP/Contents/MacOS/ChristmasHat"
+SLICES=()
+for ARCH in ${ARCHS:-$(uname -m)}; do
+  swiftc -O -swift-version 5 -target "$ARCH-apple-macos14.0" Sources/*.swift -o "build/ChristmasHat-$ARCH"
+  SLICES+=("build/ChristmasHat-$ARCH")
+done
+lipo -create "${SLICES[@]}" -output "$APP/Contents/MacOS/ChristmasHat"
 swiftc Tools/icon.swift -o build/icon
 build/icon Assets/hat.svg build/AppIcon.iconset
 iconutil -c icns build/AppIcon.iconset -o "$APP/Contents/Resources/AppIcon.icns"
@@ -15,5 +22,7 @@ cp -R Assets "$APP/Contents/Resources/Assets"
 # A real identity keeps the Accessibility permission across rebuilds.
 # Ad-hoc signing works too, but macOS asks again after every build.
 ID=${SIGN_ID:-$(security find-identity -v -p codesigning | awk '/Apple Development/{print $2; exit}')}
-codesign --force --sign "${ID:--}" "$APP"
+FLAGS=()
+[ -n "${RELEASE:-}" ] && FLAGS=(--options runtime --timestamp)
+codesign --force ${FLAGS[@]+"${FLAGS[@]}"} --sign "${ID:--}" "$APP"
 echo "Built $APP"

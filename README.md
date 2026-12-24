@@ -3,6 +3,11 @@
 给桌面图标、程序坞和菜单栏图标戴上圣诞帽。移植自别小枝的 Windows 项目
 [santa-hat-instrumentality-project](https://github.com/biexiaozhi/santa-hat-instrumentality-project)。
 
+## 下载安装
+
+从 [Releases](https://github.com/m2zy1/ChristmasHat/releases/latest) 下载 zip，解压后把“ChristmasHat”拖进“应用程序”文件夹。
+需要 macOS 14 或更高版本，支持 Apple 芯片和 Intel。
+
 ## 构建与运行
 
 需要 macOS 14 或更高版本，以及 Xcode 或命令行工具。
