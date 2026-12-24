@@ -8,7 +8,7 @@ enum Language: String {
 enum Msg {
     case title, subtitle, switchLanguage, start, pause, paused, choose, areas, effects
     case icons, dock, menuBar, santa, snow, drift, penguin
-    case background, hint, about, author, bili, close, open, exit, tip
+    case background, hint, about, author, originalProject, bili, close, open, exit, tip
     case searching, desktop, permission, permissionButton, port
 
     func text(_ language: Language) -> String {
@@ -38,6 +38,7 @@ enum Msg {
         case .hint: ("右键菜单栏圣诞帽可退出", "Right-click the menu bar hat to quit")
         case .about: ("关于", "About")
         case .author: ("原作者", "Original author")
+        case .originalProject: ("原项目 GitHub", "Original project")
         case .bili: ("Bilibili 主页", "Bilibili profile")
         case .close: ("关闭", "Close")
         case .open: ("打开面板", "Open panel")

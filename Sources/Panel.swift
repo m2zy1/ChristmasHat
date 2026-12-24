@@ -9,7 +9,8 @@ final class Localizer: ObservableObject {
 }
 
 private let red = Color(red: 0.741, green: 0.188, blue: 0.267)
-private let github = URL(string: "https://github.com/biexiaozhi/santa-hat-instrumentality-project")!
+private let github = URL(string: "https://github.com/m2zy1/ChristmasHat")!
+private let original = URL(string: "https://github.com/biexiaozhi/santa-hat-instrumentality-project")!
 private let bilibili = URL(string: "https://space.bilibili.com/56322976")!
 
 struct Panel: View {
@@ -149,7 +150,10 @@ struct About: View {
                     Text(t(.port)).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
-                Link(t(.bili), destination: bilibili)
+                VStack(alignment: .trailing, spacing: 5) {
+                    Link(t(.originalProject), destination: original)
+                    Link(t(.bili), destination: bilibili)
+                }
             }
             ScrollView { Text(license).font(.callout).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }
                 .frame(height: 170)
